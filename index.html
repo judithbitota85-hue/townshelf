@@ -1,0 +1,1369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TownShelf | Share, Borrow, Connect</title>
+
+<style>
+:root {
+  --navy: #18334e;
+  --blue: #78b9df;
+  --pale-blue: #eaf5fb;
+  --green: #39765d;
+  --dark-green: #24583f;
+  --pale-green: #e9f3ed;
+  --text: #243746;
+  --muted: #526575;
+  --background: #f7fafb;
+  --white: #ffffff;
+  --border: #d6e1e7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--background);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #e5a82c;
+  outline-offset: 2px;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.brand img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.brand small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+nav button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+nav button span {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+nav button .nav-icon {
+  font-size: 20px;
+}
+
+nav button.active,
+nav button:hover {
+  background: var(--pale-green);
+  color: var(--dark-green);
+}
+
+.account-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-area button {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--navy);
+}
+
+main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 28px 22px 60px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+h1, h2, h3 { color: var(--navy); }
+
+h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.15;
+}
+
+h2 { font-size: 30px; }
+h3 { font-size: 27px;
+ line-height: 1.3;
+  color: #18334e;
+  margin-top: 12px; }
+
+.muted { color: var(--muted); }
+
+.hero {
+  background: linear-gradient(115deg, #e7f2ec, #e8f4fa);
+  border-radius: 20px;
+  padding: 38px;
+  display: grid;
+  grid-template-columns: 1.5fr .7fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero img {
+  width: 100%;
+  max-width: 230px;
+  justify-self: center;
+  border-radius: 20px;
+}
+
+.hero p {
+  font-size: 19px;
+  max-width: 600px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  background: var(--green);
+  color: white;
+  border: 2px solid var(--green);
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: var(--dark-green);
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--dark-green);
+}
+
+.btn.small {
+  padding: 7px 12px;
+  font-size: 15px;
+}
+
+.section { margin-top: 35px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.book-card, .panel, .feature {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.book-card { overflow: hidden; }
+
+.cover {
+  height: 205px;
+  background: linear-gradient(145deg, #e4f1e8, #e5f2f8);
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-info { padding: 17px; }
+
+.book-info p {
+  color: var(--muted);
+  margin: 5px 0 10px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--pale-blue);
+  color: #214f6b;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.feature {
+  padding: 20px;
+  cursor: pointer;
+}
+
+.feature:hover {
+  border-color: var(--green);
+}
+
+.feature .emoji { font-size: 30px; }
+
+.panel {
+  padding: 22px;
+  margin-top: 18px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9aadb9;
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+}
+
+.toolbar input { flex: 1; }
+.toolbar select { max-width: 220px; }
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 13px 0 6px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.cover-preview {
+  width: 110px;
+  height: 145px;
+  object-fit: contain;
+  display: none;
+  margin-top: 10px;
+}
+
+.row-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.empty {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.notice {
+  background: var(--pale-blue);
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 16px;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding: 25px;
+  color: var(--muted);
+}
+
+.hidden { display: none !important; }
+
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: linear-gradient(135deg, #eaf4ee, #eaf5fb);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.login-card {
+  background: white;
+  width: min(100%, 470px);
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+}
+
+.login-logo {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin: auto;
+}
+
+.login-card h1 {
+  font-size: 30px;
+  text-align: center;
+}
+
+.login-card > p {
+  text-align: center;
+  color: var(--muted);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.auth-tabs button.active {
+  background: var(--pale-green);
+  border-color: var(--green);
+}
+
+.auth-message {
+  color: #a33131;
+  margin-top: 10px;
+}
+
+.demo-note {
+  background: #fff8e8;
+  border: 1px solid #efdbad;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  z-index: 30;
+}
+
+@media(max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero img { width: 130px; justify-self: start; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 580px) {
+  body { font-size: 16px; }
+  .grid, .feature-row, .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .toolbar { flex-direction: column; }
+  .toolbar select { max-width: none; }
+  .hero { padding: 23px; }
+  nav { width: 100%; justify-content: space-between; }
+  nav button { flex: 1; padding: 7px 4px; }
+  nav button span { font-size: 11px; }
+  .header-content { padding: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN AND REGISTRATION -->
+
+<div id="loginScreen">
+  <div class="login-card">
+
+    <img src="townshelf-logo.webp"
+         class="login-logo" alt="TownShelf logo">
+
+    <h1>Welcome to TownShelf</h1>
+    <p>Share, Borrow, Connect</p>
+
+    <div class="auth-tabs">
+      <button id="loginTab" class="active"
+              onclick="showAuth('login')">Log in</button>
+      <button id="registerTab"
+              onclick="showAuth('register')">Create account</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email address</label>
+      <input id="loginEmail" type="email" required>
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" required>
+
+      <button class="btn" style="width:100%;margin-top:18px">
+        Log in
+      </button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label>Your name</label>
+      <input id="registerName" required>
+
+      <label>Email address</label>
+      <input id="registerEmail" type="email" required>
+
+      <label>Create a password</label>
+      <input id="registerPassword" type="password"
+             minlength="8" required>
+
+      <button class="btn" style="width:100%;margin-top:18px">
+        Create account
+      </button>
+    </form>
+
+    <div id="authMessage" class="auth-message"></div>
+
+    <div class="demo-note">
+      This is a demonstration website. Test accounts and records
+      are stored only in this browser. Do not use a real password
+      or sensitive personal information.
+    </div>
+  </div>
+</div>
+
+
+<!-- WEBSITE HEADER -->
+
+<header>
+  <div class="header-content">
+
+    <div class="brand">
+      <img src="townshelf-logo.webp" alt="TownShelf logo">
+      <div>
+        TownShelf
+        <small>Share, Borrow, Connect</small>
+      </div>
+    </div>
+
+    <nav>
+      <button class="active" data-page="home">
+        <div class="nav-icon">⌂</div>
+        <span>Home</span>
+      </button>
+
+      <button data-page="find">
+        <div class="nav-icon">⌕</div>
+        <span>Find a Book</span>
+      </button>
+
+      <button data-page="lend">
+        <div class="nav-icon">＋</div>
+        <span>Lend a Book</span>
+      </button>
+
+      <button data-page="mybooks">
+        <div class="nav-icon">▣</div>
+        <span>My Books</span>
+      </button>
+
+      <button data-page="profile">
+        <div class="nav-icon">☺</div>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <div class="account-area">
+      <span id="welcomeUser"></span>
+      <button onclick="logout()">Log out</button>
+    </div>
+
+  </div>
+</header>
+
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+  <div class="hero">
+    <div>
+      <p class="muted">A community book exchange</p>
+
+      <h1>Good books are better when shared.</h1>
+
+      <p>
+        Find a book in your community, lend one from your shelf,
+        and connect with other readers.
+      </p>
+
+      <div class="button-row">
+        <button class="btn" data-go="find">Find a Book</button>
+        <button class="btn secondary" data-go="lend">
+          Lend a Book
+        </button>
+      </div>
+    </div>
+
+    <img src="townshelf-logo.webp" alt="TownShelf logo">
+  </div>
+
+  <section class="section">
+    <h2>Recently added books</h2>
+    <p class="muted">Explore books shared by the community.</p>
+    <div id="recentBooks" class="grid"></div>
+  </section>
+
+  <section class="section">
+    <h2>How TownShelf works</h2>
+
+    <div class="feature-row">
+
+      <div class="feature" data-go="find" role="button" tabindex="0">
+        <div class="emoji">🔎</div>
+        <h3>Find a book</h3>
+        <p class="muted">Search by title, author or category.</p>
+      </div>
+
+      <div class="feature" data-go="find" role="button" tabindex="0">
+        <div class="emoji">🤝</div>
+        <h3>Request a book</h3>
+        <p class="muted">Send a request to the person lending it.</p>
+      </div>
+
+      <div class="feature" data-go="mybooks" role="button" tabindex="0">
+        <div class="emoji">📅</div>
+        <h3>Keep track</h3>
+        <p class="muted">Check your requests, listings and return dates.</p>
+      </div>
+
+    </div>
+  </section>
+
+</section>
+
+
+<!-- FIND A BOOK PAGE -->
+
+<section id="find" class="page">
+
+  <h2>Find a Book</h2>
+  <p class="muted">
+    Search books shared by TownShelf members.
+  </p>
+
+  <div class="toolbar">
+    <input id="searchInput" type="search"
+           placeholder="Search by title or author">
+
+    <select id="categoryFilter">
+      <option value="">All categories</option>
+      <option>Fiction</option>
+      <option>Children</option>
+      <option>History</option>
+      <option>Science</option>
+      <option>Biography</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div id="allBooks" class="grid"></div>
+
+</section>
+
+
+<!-- LEND A BOOK PAGE -->
+
+<section id="lend" class="page">
+
+  <h2>Lend a Book</h2>
+  <p class="muted">
+    Add a book that someone in your community can borrow.
+  </p>
+
+  <div class="panel">
+    <form id="lendForm">
+
+      <div class="form-grid">
+
+        <div>
+          <label>Book title</label>
+          <input id="bookTitle" required>
+        </div>
+
+        <div>
+          <label>Author</label>
+          <input id="bookAuthor" required>
+        </div>
+
+        <div>
+          <label>Category</label>
+          <select id="bookCategory">
+            <option>Fiction</option>
+            <option>Children</option>
+            <option>History</option>
+            <option>Science</option>
+            <option>Biography</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Public exchange location</label>
+          <input id="bookLocation"
+                 placeholder="For example, public library" required>
+        </div>
+
+      </div>
+
+      <label>Short description (optional)</label>
+      <textarea id="bookNotes" rows="3"></textarea>
+
+      <label>Book cover photo</label>
+      <input id="bookCover" type="file" accept="image/*">
+
+      <img id="coverPreview" class="cover-preview"
+           alt="Book cover preview">
+
+      <p class="muted">
+        Select a cover picture from your computer.
+      </p>
+
+      <div class="button-row">
+        <button class="btn" type="submit">Add my book</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="notice">
+    For safety, arrange book exchanges in public places such as
+    libraries or community centres. Do not share your home address.
+  </div>
+
+</section>
+
+
+<!-- MY BOOKS PAGE -->
+
+<section id="mybooks" class="page">
+
+  <h2>My Books</h2>
+  <p class="muted">
+    Keep track of your book requests and listings.
+  </p>
+
+  <div class="panel">
+    <h3>My requests</h3>
+    <div id="myRequests"></div>
+  </div>
+
+  <div class="panel">
+    <h3>My listings</h3>
+    <div id="myListings"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Requests for my books</h3>
+    <div id="incomingRequests"></div>
+  </div>
+
+</section>
+
+
+<!-- PROFILE PAGE -->
+
+<section id="profile" class="page">
+
+  <h2>My Profile</h2>
+
+  <div class="panel">
+    <h3 id="profileName"></h3>
+    <p id="profileEmail" class="muted"></p>
+    <p>
+      Your profile connects your book listings and borrowing
+      requests with your TownShelf account.
+    </p>
+    <button class="btn secondary" onclick="logout()">
+      Log out
+    </button>
+  </div>
+
+</section>
+
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+
+<footer>
+  <strong>TownShelf</strong> · Share, Borrow, Connect
+  <br>
+  A community book exchange.
+</footer>
+
+
+<script>
+
+// DEMONSTRATION DATA
+
+const starterBooks = [
+  {
+    id: 1,
+    title: "The Secret Garden",
+    author: "Frances Hodgson Burnett",
+    category: "Children",
+    owner: "TownShelf Community",
+    ownerEmail: "",
+    location: "Public library",
+    cover: "",
+    status: "Available"
+  },
+  {
+    id: 2,
+    title: "A Short History of Nearly Everything",
+    author: "Bill Bryson",
+    category: "Science",
+    owner: "TownShelf Community",
+    ownerEmail: "",
+    location: "Community centre",
+    cover: "",
+    status: "Available"
+  },
+  {
+    id: 3,
+    title: "Becoming",
+    author: "Michelle Obama",
+    category: "Biography",
+    owner: "TownShelf Community",
+    ownerEmail: "",
+    location: "Public library",
+    cover: "",
+    status: "Available"
+  }
+];
+
+function getData(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+let accounts = getData("townshelf_accounts", []);
+let books = getData("townshelf_books", starterBooks);
+let requests = getData("townshelf_requests", []);
+
+let currentEmail = localStorage.getItem("townshelf_session") || "";
+let selectedCover = "";
+
+function saveData() {
+  localStorage.setItem("townshelf_accounts", JSON.stringify(accounts));
+  localStorage.setItem("townshelf_books", JSON.stringify(books));
+  localStorage.setItem("townshelf_requests", JSON.stringify(requests));
+}
+
+function currentUser() {
+  return accounts.find(a => a.email === currentEmail);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 3000);
+}
+
+
+// REGISTRATION AND LOGIN
+
+function showAuth(type) {
+  document.getElementById("loginForm")
+    .classList.toggle("hidden", type !== "login");
+
+  document.getElementById("registerForm")
+    .classList.toggle("hidden", type !== "register");
+
+  document.getElementById("loginTab")
+    .classList.toggle("active", type === "login");
+
+  document.getElementById("registerTab")
+    .classList.toggle("active", type === "register");
+
+  document.getElementById("authMessage").textContent = "";
+}
+
+async function hashPassword(password) {
+  if (!crypto.subtle) {
+    throw new Error("Password hashing is unavailable in this browser.");
+  }
+
+  const data = new TextEncoder().encode(password);
+  const result = await crypto.subtle.digest("SHA-256", data);
+
+  return Array.from(new Uint8Array(result))
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+  const password = document.getElementById("registerPassword").value;
+
+  const message = document.getElementById("authMessage");
+
+  if (password.length < 8) {
+    message.textContent = "Your password must have at least 8 characters.";
+    return;
+  }
+
+  if (accounts.some(a => a.email === email)) {
+    message.textContent = "This email already has an account in this browser.";
+    return;
+  }
+
+  try {
+    const passwordHash = await hashPassword(password);
+
+    accounts.push({
+      name,
+      email,
+      passwordHash
+    });
+
+    saveData();
+
+    currentEmail = email;
+    localStorage.setItem("townshelf_session", email);
+
+    openWebsite();
+    showToast("Your account has been created.");
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+
+  const message = document.getElementById("authMessage");
+
+  try {
+    const passwordHash = await hashPassword(password);
+
+    const account = accounts.find(a =>
+      a.email === email && a.passwordHash === passwordHash
+    );
+
+    if (!account) {
+      message.textContent = "Email or password is incorrect.";
+      return;
+    }
+
+    currentEmail = email;
+    localStorage.setItem("townshelf_session", email);
+
+    openWebsite();
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+function logout() {
+  currentEmail = "";
+  localStorage.removeItem("townshelf_session");
+
+  document.getElementById("loginScreen").style.display = "grid";
+  showAuth("login");
+}
+
+function openWebsite() {
+  const account = currentUser();
+
+  if (!account) {
+    document.getElementById("loginScreen").style.display = "grid";
+    return;
+  }
+
+  document.getElementById("loginScreen").style.display = "none";
+
+  document.getElementById("welcomeUser").textContent =
+    "Hi, " + account.name;
+
+  document.getElementById("profileName").textContent = account.name;
+  document.getElementById("profileEmail").textContent = account.email;
+
+  renderAll();
+  showPage("home");
+}
+
+
+// NAVIGATION
+
+function showPage(pageName) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active", page.id === pageName);
+  });
+
+  document.querySelectorAll("nav button[data-page]").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageName);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (pageName === "mybooks") {
+    renderMyBooks();
+  }
+}
+
+document.querySelectorAll("nav button[data-page]").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  const go = () => showPage(button.dataset.go);
+
+  button.addEventListener("click", go);
+
+  button.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      go();
+    }
+  });
+});
+
+
+// BOOK DISPLAY
+
+function bookCard(book) {
+  const cover = book.cover
+    ? `<img src="${book.cover}" alt="Cover of ${escapeHTML(book.title)}">`
+    : "📚";
+
+  return `
+    <article class="book-card">
+
+      <div class="cover">${cover}</div>
+
+      <div class="book-info">
+
+        <span class="tag">${escapeHTML(book.category)}</span>
+
+        <h3>${escapeHTML(book.title)}</h3>
+
+        <p>by ${escapeHTML(book.author)}</p>
+
+        <p class="muted">
+          Lent by: ${escapeHTML(book.owner)}
+        </p>
+
+        <p class="muted">
+          Exchange: ${escapeHTML(book.location)}
+        </p>
+
+        <button class="btn small"
+          onclick="requestBook('${book.id}')">
+          Request Book
+        </button>
+
+      </div>
+    </article>
+  `;
+}
+
+function renderAll() {
+  document.getElementById("recentBooks").innerHTML =
+    books.slice(-3).reverse().map(bookCard).join("");
+
+  renderFind();
+  renderMyBooks();
+}
+
+function renderFind() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+
+  const results = books.filter(book =>
+    book.status === "Available" &&
+    book.ownerEmail !== currentEmail &&
+    (!category || book.category === category) &&
+    [book.title, book.author, book.category]
+      .some(value => value.toLowerCase().includes(search))
+  );
+
+  document.getElementById("allBooks").innerHTML =
+    results.length
+      ? results.map(bookCard).join("")
+      : '<div class="empty">No books found. Try another search.</div>';
+}
+
+document.getElementById("searchInput")
+  .addEventListener("input", renderFind);
+
+document.getElementById("categoryFilter")
+  .addEventListener("change", renderFind);
+
+
+// REQUEST A BOOK
+
+function requestBook(id) {
+  const book = books.find(b => String(b.id) === String(id));
+
+  if (!book) return;
+
+  if (requests.some(r =>
+    String(r.bookId) === String(id) &&
+    r.borrowerEmail === currentEmail &&
+    r.status !== "Declined"
+  )) {
+    showToast("You have already requested this book.");
+    return;
+  }
+
+  requests.push({
+    id: Date.now(),
+    bookId: book.id,
+    title: book.title,
+    author: book.author,
+    owner: book.owner,
+    ownerEmail: book.ownerEmail,
+    borrowerEmail: currentEmail,
+    borrowerName: currentUser().name,
+    status: "Pending",
+    returnDate: "To be agreed"
+  });
+
+  saveData();
+  renderMyBooks();
+
+  showToast("Your request has been sent. Check My Books.");
+}
+
+
+// UPLOAD BOOK COVER PHOTOS
+
+document.getElementById("bookCover")
+.addEventListener("change", function(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) {
+    selectedCover = "";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    showToast("Please select an image file.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+
+    const image = new Image();
+
+    image.onload = function() {
+
+      const scale = Math.min(
+        1,
+        500 / image.width,
+        700 / image.height
+      );
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = image.width * scale;
+      canvas.height = image.height * scale;
+
+      canvas.getContext("2d").drawImage(
+        image, 0, 0, canvas.width, canvas.height
+      );
+
+      selectedCover = canvas.toDataURL("image/jpeg", 0.78);
+
+      const preview = document.getElementById("coverPreview");
+
+      preview.src = selectedCover;
+      preview.style.display = "block";
+    };
+
+    image.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+
+// ADD A BOOK
+
+document.getElementById("lendForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const book = {
+    id: Date.now(),
+    title: document.getElementById("bookTitle").value.trim(),
+    author: document.getElementById("bookAuthor").value.trim(),
+    category: document.getElementById("bookCategory").value,
+    owner: currentUser().name,
+    ownerEmail: currentEmail,
+    location: document.getElementById("bookLocation").value.trim(),
+    notes: document.getElementById("bookNotes").value.trim(),
+    cover: selectedCover,
+    status: "Available"
+  };
+
+  books.push(book);
+
+  try {
+    saveData();
+  } catch (error) {
+    books.pop();
+    showToast("Storage is full. Try a smaller cover image.");
+    return;
+  }
+
+  event.target.reset();
+
+  selectedCover = "";
+
+  document.getElementById("coverPreview").style.display = "none";
+
+  renderAll();
+  showPage("mybooks");
+
+  showToast("Your book has been added.");
+});
+
+
+// MY BOOKS AND BORROWING RECORDS
+
+function renderMyBooks() {
+
+  if (!currentUser()) return;
+
+  const myRequests = requests.filter(r =>
+    r.borrowerEmail === currentEmail
+  );
+
+  const myListings = books.filter(b =>
+    b.ownerEmail === currentEmail
+  );
+
+  const incoming = requests.filter(r =>
+    r.ownerEmail === currentEmail
+  );
+
+  document.getElementById("myRequests").innerHTML =
+    myRequests.length
+      ? myRequests.map(r => `
+        <div class="row-item">
+          <div>
+            <strong>${escapeHTML(r.title)}</strong>
+            <p class="muted">Lender: ${escapeHTML(r.owner)}</p>
+            <span class="tag">${escapeHTML(r.status)}</span>
+            <p class="muted">Return date: ${escapeHTML(r.returnDate)}</p>
+          </div>
+        </div>
+      `).join("")
+      : '<div class="empty">You have not requested any books yet.</div>';
+
+  document.getElementById("myListings").innerHTML =
+    myListings.length
+      ? myListings.map(b => `
+        <div class="row-item">
+          <div>
+            <strong>${escapeHTML(b.title)}</strong>
+            <p class="muted">by ${escapeHTML(b.author)}</p>
+            <span class="tag">${escapeHTML(b.status)}</span>
+          </div>
+        </div>
+      `).join("")
+      : '<div class="empty">You have not listed any books yet.</div>';
+
+  document.getElementById("incomingRequests").innerHTML =
+    incoming.length
+      ? incoming.map(r => `
+        <div class="row-item">
+          <div>
+            <strong>${escapeHTML(r.title)}</strong>
+            <p class="muted">
+              Requested by ${escapeHTML(r.borrowerName)}
+            </p>
+            <span class="tag">${escapeHTML(r.status)}</span>
+          </div>
+
+          <div class="button-row">
+            <button class="btn small"
+              onclick="updateRequest(${r.id}, 'Approved')">
+              Approve
+            </button>
+
+            <button class="btn secondary small"
+              onclick="updateRequest(${r.id}, 'Declined')">
+              Decline
+            </button>
+          </div>
+        </div>
+      `).join("")
+      : '<div class="empty">No one has requested your books yet.</div>';
+}
+
+
+// APPROVE OR DECLINE A REQUEST
+
+function updateRequest(id, status) {
+
+  const request = requests.find(r =>
+    r.id === id && r.ownerEmail === currentEmail
+  );
+
+  if (!request) return;
+
+  request.status = status;
+
+  if (status === "Approved") {
+    const date = prompt(
+      "Enter the agreed return date:",
+      "January 20, 2027"
+    );
+
+    request.returnDate = date || "To be agreed";
+
+    const book = books.find(b => b.id === request.bookId);
+
+    if (book) book.status = "On loan";
+  }
+
+  if (status === "Declined") {
+    const book = books.find(b => b.id === request.bookId);
+
+    if (book) book.status = "Available";
+  }
+
+  saveData();
+  renderAll();
+
+  showToast("The request has been updated.");
+}
+
+
+// START THE WEBSITE
+
+document.getElementById("loginTab").onclick =
+  () => showAuth("login");
+
+document.getElementById("registerTab").onclick =
+  () => showAuth("register");
+
+openWebsite();
+
+</script>
+</body>
+</html>
